@@ -1,0 +1,1 @@
+export const WS_TRANSCRIBE_URL = "ws://localhost:8000/ws/transcribe";
