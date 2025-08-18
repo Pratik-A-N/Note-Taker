@@ -1,7 +1,8 @@
 import { useState, useRef, useEffect } from "react";
+import type { TranscriptionChunkResponse } from "../websockets/types";
 
 export function useWebsocket(url: string){
-    const [messages, setMessages] = useState<string[]>([]);
+    const [messages, setMessages] = useState<TranscriptionChunkResponse[]>([]);
     const socketRef = useRef<WebSocket | null>(null);
 
     useEffect(() => {
@@ -13,7 +14,8 @@ export function useWebsocket(url: string){
         }
 
         socket.onmessage = (event) => {
-            setMessages(prev => [...prev, event.data]);
+            const newMsg = JSON.parse(event.data) as TranscriptionChunkResponse;
+            setMessages(prev => [...prev, newMsg]);
         }
 
         socket.onclose = () => {

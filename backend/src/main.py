@@ -45,8 +45,6 @@ async def websocket_transcribe(websocket: WebSocket):
         print("connection established")
         data = await websocket.receive_json()
         url = data.get('url')
-        print(data)
-        print(url)
         
         if not url:
             await websocket.send_json({"error": "URL is required"})
